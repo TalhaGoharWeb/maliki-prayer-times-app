@@ -377,7 +377,7 @@
   "@testNotificationTitle": {
     "description": "Card/notification title for the test notification"
   },
-  "testNotificationBody": "اگر آپ اذان سن سکتے ہیں تو اطلاعات درست کام کر رہی ہیں۔",
+  "testNotificationBody": "اگر آپ آواز سن سکتے ہیں تو اطلاعات درست کام کر رہی ہیں۔",
   "@testNotificationBody": {
     "description": "Body of the test notification"
   },

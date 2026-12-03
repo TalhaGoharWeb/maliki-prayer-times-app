@@ -377,7 +377,7 @@
   "@testNotificationTitle": {
     "description": "Card/notification title for the test notification"
   },
-  "testNotificationBody": "إذا سمعت الأذان فالإشعارات تعمل.",
+  "testNotificationBody": "إذا سمعت الصوت فالإشعارات تعمل.",
   "@testNotificationBody": {
     "description": "Body of the test notification"
   },

@@ -1016,7 +1016,7 @@
   "@testNotificationTitle": {
     "description": "Card/notification title for the test notification"
   },
-  "testNotificationBody": "If you can hear the adhan, notifications are working.",
+  "testNotificationBody": "If you can hear the sound, notifications are working.",
   "@testNotificationBody": {
     "description": "Body of the test notification"
   },
