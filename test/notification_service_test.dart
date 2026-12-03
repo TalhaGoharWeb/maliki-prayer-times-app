@@ -798,11 +798,14 @@ void main() {
       expect(adhanDismissActionId, 'dismiss_adhan');
     });
 
-    test('channel setup version moved so installs recreate the adhan channel',
+    test('channel setup version moved so installs recreate the beep channel',
         () {
-      // v3 recreates the channel with alarm audio attributes; the gate
-      // test above still covers the general rule, this pins the bump.
-      expect(PluginNotificationScheduler.channelSetupVersion, 3);
+      // v4 recreates the beep channel with alarm audio attributes
+      // (phone-verified 2026-12-03: adhan plays while the beep is
+      // silent on silent / Do Not Disturb phones, because the beep
+      // was on notification attributes); the gate test above still
+      // covers the general rule, this pins the bump.
+      expect(PluginNotificationScheduler.channelSetupVersion, 4);
     });
 
     test('permission rationale flag starts false and persists once marked', () async {

@@ -181,17 +181,22 @@ class PluginNotificationScheduler implements NotificationScheduler {
   );
 
   /// At-time prayer notifications when the user chose the beep: the
-  /// short tone on ordinary notification audio attributes (a sub-second
-  /// beep follows the notification volume and is over before another
-  /// notification could cut it — the alarm-attributes treatment is
-  /// only needed for the 122-second adhan).
+  /// short tone on ALARM audio attributes, like the adhan channel.
+  /// It was notification attributes first (a sub-second beep follows
+  /// the notification volume and is over before another notification
+  /// could cut it) — but phone-verified 2026-12-03: on silent / Do
+  /// Not Disturb phones the beep never sounds while the adhan plays,
+  /// because notification-usage sounds are silenced and alarm-usage
+  /// sounds are not. A prayer alert must be heard, so the beep takes
+  /// the same alarm treatment as the adhan; its 0.85 s length is
+  /// what keeps it unobtrusive, not the audio stream.
   static const _beepChannel = AndroidNotificationChannel(
     'prayer_times_beep',
     'Prayer times (beep)',
     description: 'Prayer-time notifications, announced with a short beep.',
     importance: Importance.high,
     sound: _beepSound,
-    audioAttributesUsage: AudioAttributesUsage.notification,
+    audioAttributesUsage: AudioAttributesUsage.alarm,
   );
 
   /// Pre-prayer reminders and other alerts: default notification sound.
@@ -216,7 +221,11 @@ class PluginNotificationScheduler implements NotificationScheduler {
   /// v3 (1.3.6): the adhan channel's sound moves to alarm audio
   /// attributes. Channels are immutable, so existing installs must run
   /// the delete-and-recreate pass once to pick this up.
-  static const channelSetupVersion = 3;
+  /// v4 (1.3.10): the beep channel moves to alarm audio attributes
+  /// too — phone-verified 2026-12-03, adhan plays while the beep is
+  /// silent on silent / Do Not Disturb phones, because the beep was
+  /// on notification attributes. Same delete-and-recreate pass.
+  static const channelSetupVersion = 4;
   static const _channelSetupKey = 'notif_channel_setup_v';
 
   /// Whether the stored channel-setup version predates
@@ -370,7 +379,10 @@ class PluginNotificationScheduler implements NotificationScheduler {
           autoCancel: !isAdhan,
           ongoing: isAdhan,
           category: isAdhan ? AndroidNotificationCategory.alarm : null,
-          audioAttributesUsage: isAdhan
+          // Beep takes the alarm stream too (v4): on Android 8+ the
+          // channel owns the sound, but pre-O devices honour this
+          // per-notification usage — and it must match the channel.
+          audioAttributesUsage: isAdhan || isBeep
               ? AudioAttributesUsage.alarm
               : AudioAttributesUsage.notification,
           actions: isAdhan
